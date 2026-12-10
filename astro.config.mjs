@@ -7,8 +7,9 @@ export default defineConfig({
   // 'server' so middleware (www -> apex 301) runs for every page; in static mode the
   // Node adapter serves prerendered files before middleware.
   output: 'server',
-  // Astro's checkOrigin 403s same-origin POSTs behind Railway's proxy (seen on verdict-site).
-  // Contact forms post here, so origin checks stay off. A honeypot and rate limit cover spam.
+  // Astro's checkOrigin rejects same-origin form posts when the app runs behind a
+  // reverse proxy (Traefik). Contact forms post here, so origin checks stay off.
+  // A honeypot and an in-memory rate limit cover spam.
   security: { checkOrigin: false },
   adapter: node({ mode: 'middleware' }), // served by server.mjs (compression + cache headers)
   integrations: [tailwind()], // sitemap.xml is src/pages/sitemap.xml.ts

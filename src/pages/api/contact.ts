@@ -54,9 +54,10 @@ function safePage(raw: string): string {
   return raw;
 }
 
-function backTo(page: string, kind: string): string {
+function backTo(page: string, kind: string, reason: 'error' | 'unavailable' = 'error'): string {
   const hash = kind === 'cv' ? '#contact-cv' : kind === 'work' ? '#contact-work' : '#contact';
-  return `${safePage(page)}?error=1${hash}`;
+  const flag = reason === 'unavailable' ? 'unavailable=1' : 'error=1';
+  return `${safePage(page)}?${flag}${hash}`;
 }
 
 function reply(request: Request, status: number, error: string | null, back = '/?error=1#contact'): Response {
@@ -201,7 +202,16 @@ export const POST: APIRoute = async ({ request }) => {
   const key = env('RESEND_API_KEY');
   const from = env('CONTACT_FROM');
   const to = env('CONTACT_TO');
-  if (!key || !from || !to) return reply(request, 503, UNAVAILABLE, backTo(parsed.data.page, parsed.data.kind));
+  if (!key || !from || !to) {
+    const missing = [
+      !key ? 'RESEND_API_KEY' : '',
+      !from ? 'CONTACT_FROM' : '',
+      !to ? 'CONTACT_TO' : '',
+    ].filter(Boolean);
+    // One line, variable names only. Never log the message, name, or address.
+    console.warn(`contact form: not configured (missing ${missing.join(', ')})`);
+    return reply(request, 503, UNAVAILABLE, backTo(parsed.data.page, parsed.data.kind, 'unavailable'));
+  }
 
   if (limited(clientIp(request))) {
     return reply(request, 429, 'Too many messages from this network. Please try again later.', backTo(parsed.data.page, parsed.data.kind));

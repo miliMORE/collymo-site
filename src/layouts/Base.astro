@@ -196,11 +196,11 @@ const nav = [['Work', '/#projects'], ['Clinical research', '/clinical-research']
               if (status) status.classList.add('text-cy');
             } else if (status) {
               status.textContent = result.error || 'Something went wrong. Please email instead.';
-              status.classList.add('text-co');
+              status.classList.add('text-white');
             }
           })
           .catch(function () {
-            if (status) { status.textContent = 'Something went wrong. Please email instead.'; status.classList.add('text-co'); }
+            if (status) { status.textContent = 'Something went wrong. Please email instead.'; status.classList.add('text-white'); }
           })
           .then(function () { btn.disabled = false; btn.textContent = label; });
       }, true);
