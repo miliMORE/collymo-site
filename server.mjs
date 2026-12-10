@@ -30,6 +30,14 @@ const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', true);
 
+// Liveness check. Answer before redirects, compression, static files, and the
+// Astro handler, so it never reaches the contact form's in-memory rate limit.
+// Not listed in src/pages/sitemap.xml.ts. Body is status only.
+app.get('/healthz', (_req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.status(200).type('json').send('{"status":"ok"}');
+});
+
 app.use((req, res, next) => {
   if (req.path === '/projects/verdict' || req.path === '/projects/verdict/') {
     return res.redirect(301, 'https://verdictethics.com');
