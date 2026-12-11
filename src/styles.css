@@ -4,7 +4,7 @@
   .wrap { @apply max-w-6xl mx-auto px-5 sm:px-8; }
   .btn { @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-semibold transition-colors; }
   .btn-primary { @apply btn bg-gradient-to-r from-cy to-[#67e8f9] text-ink shadow-lg shadow-cy/20 hover:shadow-cy/40; }
-  .btn-line { @apply btn border border-white/25 text-white hover:bg-white/10; }
+  .btn-line { @apply btn border border-white/40 text-white hover:bg-white/10; }
   .btn-dark { @apply btn-primary; }
   .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.2em] text-cy; }
   .h2 { @apply text-3xl sm:text-4xl font-bold tracking-tight text-white; }
@@ -16,6 +16,8 @@
 }
 /* Content is visible by default. Only when motion is allowed and JS runs (html.motion) is it hidden for GSAP to reveal. */
 .motion .reveal, .motion [data-split] .w > span { opacity: 0; }
+/* Electric cyan (and footer light slate) links sit in light slate copy. The line, not the hue, marks them. */
+a.text-cy, footer a, a.cue-link { text-decoration-line: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.18em; }
 .blob { position:absolute; inset:-10%; border-radius:50%; filter: blur(48px); background: conic-gradient(from 0deg, #22d3ee, #475569, #f472d0, #ff7a6b, #22d3ee); opacity:.55; animation: spin 18s linear infinite, pulse 7s ease-in-out infinite alternate; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes pulse { from { scale: .92; } to { scale: 1.06; } }
@@ -26,7 +28,8 @@
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal, [data-split] .w > span { opacity: 1 !important; transform: none !important; }
+  /* !important beats GSAP inline transforms on reveal, parallax, tilt and magnetic targets. */
+  .reveal, [data-split] .w > span, [data-parallax], [data-blob], [data-tilt], [data-magnetic] { opacity: 1 !important; transform: none !important; }
   .grid-bg, .blob { animation: none; }
   *, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; transition: none !important; }
 }

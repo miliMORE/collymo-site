@@ -62,7 +62,7 @@ const certs = [
     <h2 class="h2 mt-2 reveal">Selected <span class="grad-text">projects</span></h2>
     <p class="mt-4 max-w-2xl text-lg reveal">I'm a Developer at <a href="https://internetcongress.org" target="_blank" rel="noopener" class="font-semibold text-cy hover:underline">Internet Congress Limited</a>, a tech company in Kisumu, Kenya.</p>
     <div role="tablist" aria-label="Filter projects" class="mt-8 flex flex-wrap gap-2 reveal">
-      {tabs.map(([k, l], i) => <button role="tab" data-filter={k} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="ptab rounded-full border border-white/20 text-slate-200 px-4 py-2 text-sm font-semibold transition-colors aria-selected:border-cy aria-selected:bg-cy aria-selected:text-ink">{l}</button>)}
+      {tabs.map(([k, l], i) => <button role="tab" data-filter={k} aria-controls="project-grid" aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="ptab rounded-full border border-white/40 text-slate-200 px-4 py-2 text-sm font-semibold transition-colors aria-selected:border-cy aria-selected:bg-cy aria-selected:text-ink">{l}</button>)}
     </div>
     <div id="project-grid" class="mt-8 grid gap-6 md:grid-cols-2" aria-live="polite">
       {PROJECTS.map(p => (
