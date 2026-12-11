@@ -10,15 +10,42 @@ export type Role = {
   points: string[];
 };
 
+/** Split a duty line so verdictethics.com is a real link, wording unchanged. */
+export function rolePoint(text: string): { text: string; href?: string }[] {
+  const label = 'verdictethics.com';
+  if (!text.includes(label)) return [{ text }];
+  const chunks = text.split(label);
+  const out: { text: string; href?: string }[] = [];
+  chunks.forEach((chunk, i) => {
+    if (chunk) out.push({ text: chunk });
+    if (i < chunks.length - 1) out.push({ text: label, href: 'https://verdictethics.com' });
+  });
+  return out;
+}
+
 export const ROLES: Role[] = [
   { when: 'Present', title: 'Developer', org: 'Internet Congress', orgHref: 'https://internetcongress.org',
     points: ['Builds web platforms for clients, including VERDICT, a research ethics review platform (verdictethics.com)'] },
   { when: 'Feb 2025 – present', title: 'Data Coordinator', org: 'Victoria Biomedical Research Institute (VIBRI)',
     points: ['Oversees data collection quality control, data entry, query resolution and statistical analysis, with performance reports','Generates statistical follow-up and monitoring reports','Designs and maintains data collection forms and study-specific source documents','Manages database backups and study filing systems','Documents data cleaning, standardisation and analysis procedures','Builds participant visit schedules and planners','Site visits to troubleshoot data issues'] },
-  { when: 'Feb 2024 – Feb 2025', title: 'Regulatory Officer', org: 'Butere Clinical Research Centre (BCRC)',
-    points: ['Regulatory documentation and submissions under GCP and applicable guidelines','Liaison with ethics committees, sponsors and investigators for study approvals','Timelines, communication and documentation for submissions and audit preparation'] },
-  { when: 'Sep 2021 – Feb 2025', title: 'Data Manager', org: 'Butere Clinical Research Centre (BCRC)',
-    points: ['Data clerk and data manager across Phase 1 to 4 clinical trials and validation studies','Data entry, validation and digitisation for clinical research','Document control, organisation and archiving'] },
+  { when: 'Jan 2024 – Feb 2025', title: 'Regulatory Affairs Officer', org: 'KEMRI - Butere',
+    points: ['Regulatory documentation and submissions under Good Clinical Practice and applicable guidelines','Liaison with ethics committees, sponsors and investigators for study approvals','Timelines, communication and documentation for submissions and audit preparation'] },
+  { when: 'Sep 2021 – Feb 2025', title: 'Data Clerk', org: 'KEMRI - Butere',
+    points: ['Data entry, validation and digitisation on Phase 1 to 4 clinical trials and validation studies','Document control, organisation and archiving'] },
+];
+
+export const SYSTEMS: { name: string; detail: string }[] = [
+  { name: 'Oracle Clinical One', detail: 'electronic data capture; visit and form completeness checks' },
+  { name: 'Medidata Rave', detail: 'electronic data capture' },
+  { name: 'REDCap', detail: 'electronic data capture' },
+  { name: 'CTMS', detail: 'clinical trial management system' },
+  { name: 'STATA', detail: 'statistical reports and analysis' },
+  { name: 'R', detail: 'statistical analysis' },
+  { name: 'SQL', detail: 'data cleaning, standardisation and reporting' },
+  { name: 'Excel', detail: 'visit trackers, workbooks and statistical reports' },
+  { name: 'Python', detail: 'software for research and operations teams, including Django applications' },
+  { name: 'EDC UI automation', detail: 'scripts to retrieve or track entries in EDC systems' },
+  { name: 'Word', detail: 'source-document worksheets, SOPs and other clinical documents' },
 ];
 
 // 13 studies from the CV, summarised. No protocol codes, sponsors or product names.
