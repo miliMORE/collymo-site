@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Shapes from '../components/Shapes.astro';
-import { ROLES, STUDY_GROUPS, SYSTEMS, rolePoint } from '../data';
+import { CLINICAL_CREDENTIALS, COMPETENCIES, ROLES, STUDY_GROUPS, SYSTEMS, rolePoint } from '../data';
 const total = STUDY_GROUPS.reduce((n, g) => n + g.studies.length, 0);
 ---
 <Base og="og-clinical" ogAlt="Clinical research journey of Collins Milimo" title="Clinical research journey" description="Since 2021: clinical research data management and regulatory affairs at KEMRI - Butere and Victoria Biomedical Research Institute (VIBRI), on 13 studies, Phase 1 to 4.">
@@ -39,10 +39,31 @@ const total = STUDY_GROUPS.reduce((n, g) => n + g.studies.length, 0);
   </section>
 
   <section class="wrap border-t border-white/5 py-20">
+    <p class="eyebrow reveal">Competencies</p><h2 class="h2 mt-2 reveal">Core <span class="grad-text">competencies</span></h2>
+    <ul class="mt-8 max-w-3xl divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
+      {COMPETENCIES.map(c => <li class="px-6 py-4 reveal"><p class="text-white">{c}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="wrap border-t border-white/5 py-20">
     <p class="eyebrow reveal">Systems</p><h2 class="h2 mt-2 reveal">Systems & <span class="grad-text">tools</span></h2>
     <ul class="mt-8 max-w-3xl divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
       {SYSTEMS.map(s => <li class="px-6 py-4 reveal"><p class="text-white"><span class="font-semibold">{s.name}</span> <span class="text-slate-300">— {s.detail}</span></p></li>)}
     </ul>
+  </section>
+
+  <section class="wrap border-t border-white/5 py-20">
+    <p class="eyebrow reveal">Credentials</p><h2 class="h2 mt-2 reveal">Certifications &amp; <span class="grad-text">education</span></h2>
+    <div class="mt-8 grid max-w-3xl gap-6">
+      {CLINICAL_CREDENTIALS.map(g => (
+        <div class="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
+          <h3 class="border-b border-white/10 px-6 py-4 text-lg font-semibold text-white">{g.heading}</h3>
+          <ul class="divide-y divide-white/10">
+            {g.items.map(item => <li class="px-6 py-4 reveal"><p class="text-white">{item}</p></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
   </section>
 
   <section class="section-glow border-y border-white/5"><div class="wrap py-20">

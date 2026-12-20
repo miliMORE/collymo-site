@@ -36,16 +36,41 @@ export const ROLES: Role[] = [
 
 export const SYSTEMS: { name: string; detail: string }[] = [
   { name: 'Oracle Clinical One', detail: 'electronic data capture; visit and form completeness checks' },
-  { name: 'Medidata Rave', detail: 'electronic data capture' },
-  { name: 'REDCap', detail: 'electronic data capture' },
-  { name: 'CTMS', detail: 'clinical trial management system' },
   { name: 'STATA', detail: 'statistical reports and analysis' },
-  { name: 'R', detail: 'statistical analysis' },
   { name: 'SQL', detail: 'data cleaning, standardisation and reporting' },
   { name: 'Excel', detail: 'visit trackers, workbooks and statistical reports' },
   { name: 'Python', detail: 'software for research and operations teams, including Django applications' },
   { name: 'EDC UI automation', detail: 'scripts to retrieve or track entries in EDC systems' },
   { name: 'Word', detail: 'source-document worksheets, SOPs and other clinical documents' },
+  { name: 'REDCap Cloud', detail: 'CRF mapping for REDCap Cloud' },
+];
+
+export const COMPETENCIES: string[] = [
+  'Data collection quality control',
+  'Query resolution',
+  'Source document worksheets and study-specific form design',
+  'Participant visit trackers and planners',
+  'Standard operating procedures (SOPs)',
+  'Regulatory submissions',
+  'Liaison with monitors, sponsors, investigators and ethics committees',
+  'Audit preparation',
+];
+
+export const CLINICAL_CREDENTIALS: { heading: string; items: string[] }[] = [
+  { heading: 'Education', items: [
+    'BSc Mathematics, University of Nairobi, 2017–2021',
+    'Mobile Software Development & Entrepreneurship Program (MIT), eMobilis Mobile Technology Institute, May 2017',
+  ] },
+  { heading: 'Short courses', items: [
+    'Modern Records Management, University of Nairobi, Department of Library & Information Science, Oct 2022',
+  ] },
+  { heading: 'CITI Program', items: [
+    'Good Clinical Practice Course, CITI Program, Jul 2021',
+    'Good Clinical Practice Course Refresher, CITI Program, Jun 2025, valid through Jun 2028',
+    'Human Subjects Protection Training, CITI Program, Jun 2025, valid through Jun 2028',
+    'Biomedical Responsible Conduct of Research, CITI Program, Feb 2025',
+    'Big Data and Data Science Research Ethics, CITI Program, Jun 2025',
+  ] },
 ];
 
 // 13 studies from the CV, summarised. No protocol codes, sponsors or product names.
@@ -91,11 +116,11 @@ export type Project = {
 };
 
 export const PROJECTS: Project[] = [
-  { slug: 'verdict', name: 'VERDICT', tag: 'Internet Congress', tags: ['client'], blurb: 'Built at Internet Congress: a platform for research ethics and scientific review committees covering submissions, reviews, meetings, decisions and verifiable approval letters.', shot: { name: 'verdict-home', url: 'verdictethics.com', alt: 'The VERDICT marketing site home page' }, stack: ['Next.js','TypeScript','Prisma','PostgreSQL'], site: { href: 'https://verdictethics.com', label: 'verdictethics.com' } },
-  { slug: 'shelfcast', name: 'ShelfCast', tag: 'SaaS', tags: ['saas'], blurb: 'Turns ebooks you already own into private, downloadable audiobooks with text-to-speech.', shot: { name: 'shelfcast-home', url: 'ShelfCast (local demo)', alt: 'The ShelfCast landing page' }, stack: ['Next.js','TypeScript','Prisma','PostgreSQL','Docker'], href: '/projects/shelfcast' },
-  { slug: 'salary-survey', name: 'Public-service salary survey platform', tag: 'Client work', tags: ['client'], blurb: 'Built for a client: county public-service salary and remuneration surveys with questionnaires, catalogues, document workflows, reports and workbook exports.', stack: ['Python','Django','openpyxl'] },
-  { slug: 'fee-ledger', name: 'School fee & M-Pesa ledger', tag: 'Client work', tags: ['client'], blurb: 'Built for a client: student fee structures, payments, a ledger, bank and M-Pesa import batches, expenses and budgets, with role-based staff access.', stack: ['Python','Django'] },
-  { slug: 'lreg', name: 'LReg', tag: 'SaaS', tags: ['saas'], blurb: 'A Flask + SQLite registry for the LCAF programme: learners, facilitators, schedules, attendance, schedule export and audit-friendly utilities.', stack: ['Flask','SQLite'], repo: { href: 'https://github.com/miliMORE/LReg', label: 'GitHub' } },
-  { slug: 'daybook', name: 'DayBook', tag: 'SaaS', tags: ['saas'], blurb: 'A private-by-default log for habits, books, activities and routines, with follow requests and no comments or likes.', stack: ['Next.js','Prisma','PostgreSQL'], site: { href: 'https://daybook.collymo.com', label: 'daybook.collymo.com' } },
-  { slug: 'patient-support', name: 'Patient support platform for a health non-profit', tag: 'Client work', tags: ['client'], blurb: 'Built for a client: visit tracking for a patient community.', stack: ['Django','PostgreSQL','Redis'] },
+  { slug: 'verdict', name: 'VERDICT', tag: 'Internet Congress', tags: ['client'], blurb: 'Built at Internet Congress: a platform for research ethics and scientific review committees, covering submissions, reviews, meetings, decisions and verifiable approval letters. Stack: Next.js, TypeScript, Prisma and PostgreSQL.', shot: { name: 'verdict-home', url: 'verdictethics.com', alt: 'The VERDICT marketing site home page' }, stack: ['Next.js','TypeScript','Prisma','PostgreSQL'], site: { href: 'https://verdictethics.com', label: 'verdictethics.com' } },
+  { slug: 'shelfcast', name: 'ShelfCast', tag: 'SaaS', tags: ['saas'], blurb: 'A personal project that turns ebooks you already own into private, downloadable audiobooks. Upload an owned EPUB or text-layer PDF; a background worker converts it with text-to-speech, and the audio stays private to your account. Stack: Next.js, TypeScript, Prisma, PostgreSQL and Docker.', shot: { name: 'shelfcast-home', url: 'ShelfCast (local demo)', alt: 'The ShelfCast landing page' }, stack: ['Next.js','TypeScript','Prisma','PostgreSQL','Docker'], href: '/projects/shelfcast' },
+  { slug: 'salary-survey', name: 'Public-service salary survey platform', tag: 'Client work', tags: ['client'], blurb: 'Built for a client: a county public-service salary and remuneration survey platform in Django. It supports questionnaires, catalogues, document attachments and workflows, role-based accounts, reports, workbook exports and an administrator audit trail. Client name withheld.', stack: ['Python','Django','openpyxl'] },
+  { slug: 'fee-ledger', name: 'School fee & M-Pesa ledger', tag: 'Client work', tags: ['client'], blurb: 'Built for a client: a Django system for student fee structures, payments, a ledger, bank and M-Pesa import batches, expenses and budgets, with role-based staff access. Client name withheld.', stack: ['Python','Django'] },
+  { slug: 'lreg', name: 'LReg', tag: 'SaaS', tags: ['saas'], blurb: 'A Flask and SQLite registry for the LCAF programme, covering learners, facilitators, schedules, attendance, schedule export and audit-friendly utilities.', stack: ['Flask','SQLite'], repo: { href: 'https://github.com/miliMORE/LReg', label: 'GitHub' } },
+  { slug: 'daybook', name: 'DayBook', tag: 'SaaS', tags: ['saas'], blurb: 'A private-by-default log for habits, books, activities and routines, with follow requests and no comments or likes. Stack: Next.js, Prisma and PostgreSQL.', stack: ['Next.js','Prisma','PostgreSQL'], site: { href: 'https://daybook.collymo.com', label: 'daybook.collymo.com' } },
+  { slug: 'patient-support', name: 'Patient support platform for a health non-profit', tag: 'Client work', tags: ['client'], blurb: 'Built for a client: visit tracking for a patient community. Stack: Django, PostgreSQL and Redis. Client name withheld; no public link.', stack: ['Django','PostgreSQL','Redis'] },
 ];
